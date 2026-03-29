@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitor Management Platform — Product Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0F1E;
+    --ink-soft: #1C2438;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: rgba(201,168,76,0.12);
+    --teal: #1EBFBF;
+    --teal-pale: rgba(30,191,191,0.12);
+    --amber: #E87D2B;
+    --amber-pale: rgba(232,125,43,0.12);
+    --purple: #8B6FBE;
+    --purple-pale: rgba(139,111,190,0.12);
+    --red: #E05252;
+    --cream: #F6F0E4;
+    --cream-dim: rgba(246,240,228,0.7);
+    --muted: rgba(246,240,228,0.4);
+    --line: rgba(201,168,76,0.2);
+    --shadow: 0 4px 40px rgba(0,0,0,0.4);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 48px;
+    background:rgba(10,15,30,0.9);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-logo {
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px; font-weight:600;
+    color:var(--gold);
+    letter-spacing:0.04em;
+  }
+  .nav-logo span { color:var(--cream-dim); font-weight:300; }
+  .nav-links { display:flex; gap:32px; }
+  .nav-links a {
+    font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .nav-links a:hover { color:var(--gold); }
+
+  /* ─── SECTIONS ─── */
+  section { padding:100px 80px; max-width:1400px; margin:0 auto; }
+  section.full { max-width:100%; padding:100px 80px; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:140px 80px 80px;
+    max-width:100%;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 20% 70%, rgba(30,191,191,0.04) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position:absolute; inset:0; opacity:0.03;
+    background-image: linear-gradient(var(--cream) 1px, transparent 1px), linear-gradient(90deg, var(--cream) 1px, transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:500; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--line); border-radius:2px;
+    padding:6px 14px; margin-bottom:32px; width:fit-content;
+  }
+  .hero-tag::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; display:block; }
+  h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(52px,6vw,88px);
+    font-weight:300; line-height:1.05;
+    color:var(--cream); margin-bottom:24px;
+    letter-spacing:-0.01em;
+  }
+  h1 em { font-style:normal; color:var(--gold); }
+  .hero-sub {
+    font-size:18px; font-weight:300;
+    color:var(--cream-dim); max-width:640px; line-height:1.7;
+    margin-bottom:48px;
+  }
+  .hero-meta {
+    display:flex; gap:48px; align-items:flex-end;
+  }
+  .meta-item { display:flex; flex-direction:column; gap:4px; }
+  .meta-label { font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); }
+  .meta-value { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:500; color:var(--gold); }
+  .meta-value small { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:300; color:var(--cream-dim); }
+  .hero-divider { width:1px; height:60px; background:var(--line); align-self:center; }
+  .hero-scroll {
+    position:absolute; bottom:40px; left:80px;
+    font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted);
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-scroll::after { content:''; width:40px; height:1px; background:var(--muted); }
+
+  /* ─── SECTION HEADERS ─── */
+  .s-label {
+    font-size:10px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:12px;
+  }
+  h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(36px,4vw,56px); font-weight:400; line-height:1.1;
+    color:var(--cream); margin-bottom:16px;
+  }
+  .s-intro {
+    font-size:16px; color:var(--cream-dim); max-width:600px; line-height:1.7;
+    margin-bottom:64px;
+  }
+
+  /* ─── OPPORTUNITY ─── */
+  .opportunity-grid {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px;
+  }
+  .opp-card {
+    background:var(--ink-soft); padding:40px 36px;
+    border-top:3px solid;
+    position:relative; overflow:hidden;
+  }
+  .opp-card:nth-child(1) { border-color:var(--gold); }
+  .opp-card:nth-child(2) { border-color:var(--teal); }
+  .opp-card:nth-child(3) { border-color:var(--amber); }
+  .opp-card::after {
+    content:''; position:absolute; top:0; right:0;
+    width:120px; height:120px; border-radius:50%;
+    opacity:0.05;
+  }
+  .opp-card:nth-child(1)::after { background:var(--gold); }
+  .opp-card:nth-child(2)::after { background:var(--teal); }
+  .opp-card:nth-child(3)::after { background:var(--amber); }
+  .opp-num {
+    font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:300; line-height:1;
+    margin-bottom:8px;
+  }
+  .opp-card:nth-child(1) .opp-num { color:var(--gold); }
+  .opp-card:nth-child(2) .opp-num { color:var(--teal); }
+  .opp-card:nth-child(3) .opp-num { color:var(--amber); }
+  .opp-title { font-size:14px; font-weight:500; color:var(--cream); margin-bottom:12px; }
+  .opp-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* ─── COMPETITIVE GAP ─── */
+  .gap-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .gap-table { width:100%; border-collapse:collapse; }
+  .gap-table th {
+    font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);
+    border-bottom:1px solid var(--line); padding:12px 16px; text-align:left; font-weight:500;
+  }
+  .gap-table td {
+    padding:14px 16px; font-size:13px; color:var(--cream-dim);
+    border-bottom:1px solid rgba(255,255,255,0.04);
+  }
+  .gap-table tr:hover td { background:rgba(255,255,255,0.02); }
+  .badge {
+    display:inline-block; font-size:10px; font-weight:500;
+    letter-spacing:0.08em; text-transform:uppercase;
+    padding:3px 10px; border-radius:2px;
+  }
+  .badge-high { background:rgba(232,125,43,0.15); color:var(--amber); }
+  .badge-med { background:rgba(201,168,76,0.15); color:var(--gold); }
+  .badge-low { background:rgba(30,191,191,0.15); color:var(--teal); }
+  .gap-insights { display:flex; flex-direction:column; gap:20px; }
+  .insight-card {
+    padding:24px 28px;
+    border-left:3px solid var(--gold);
+    background:var(--gold-pale);
+  }
+  .insight-card.teal { border-color:var(--teal); background:var(--teal-pale); }
+  .insight-card.amber { border-color:var(--amber); background:var(--amber-pale); }
+  .insight-title { font-size:14px; font-weight:500; color:var(--cream); margin-bottom:6px; }
+  .insight-body { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* ─── ROADMAP ─── */
+  #roadmap { max-width:100%; background:var(--ink-soft); }
+  .roadmap-inner { max-width:1400px; margin:0 auto; padding:100px 80px; }
+  .phase-timeline { display:flex; flex-direction:column; gap:4px; }
+  .phase-row {
+    display:grid; grid-template-columns:200px 1fr;
+    gap:0;
+  }
+  .phase-label-col {
+    display:flex; flex-direction:column; justify-content:flex-start;
+    padding:32px 32px 32px 0;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .phase-label-col::after {
+    content:''; position:absolute; right:-6px; top:38px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--ink-soft); border:2px solid;
+  }
+  .phase-row.p0 .phase-label-col::after { border-color:var(--muted); }
+  .phase-row.p1 .phase-label-col::after { border-color:var(--teal); }
+  .phase-row.p2 .phase-label-col::after { border-color:var(--gold); }
+  .phase-row.p3 .phase-label-col::after { border-color:var(--purple); }
+  .phase-badge {
+    font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+    padding:4px 10px; border-radius:2px; width:fit-content; margin-bottom:8px;
+  }
+  .p0 .phase-badge { background:rgba(246,240,228,0.08); color:var(--muted); }
+  .p1 .phase-badge { background:var(--teal-pale); color:var(--teal); }
+  .p2 .phase-badge { background:var(--gold-pale); color:var(--gold); }
+  .p3 .phase-badge { background:var(--purple-pale); color:var(--purple); }
+  .phase-name {
+    font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:500;
+    color:var(--cream); margin-bottom:4px; line-height:1.2;
+  }
+  .phase-duration { font-size:12px; color:var(--muted); }
+  .phase-content-col { padding:32px 0 32px 40px; }
+  .phase-headline { font-size:13px; font-weight:500; color:var(--cream-dim); margin-bottom:20px; line-height:1.5; }
+  .feature-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .chip {
+    font-size:12px; font-weight:400; padding:6px 14px;
+    border:1px solid; border-radius:2px; line-height:1;
+  }
+  .chip-core { border-color:rgba(30,191,191,0.4); color:var(--teal); background:var(--teal-pale); }
+  .chip-must { border-color:rgba(201,168,76,0.4); color:var(--gold); background:var(--gold-pale); }
+  .chip-growth { border-color:rgba(139,111,190,0.4); color:var(--purple); background:var(--purple-pale); }
+  .chip-infra { border-color:rgba(246,240,228,0.2); color:var(--muted); background:rgba(246,240,228,0.04); }
+  .phase-goal {
+    font-size:13px; color:var(--muted); padding:14px 16px;
+    border-left:2px solid var(--line); font-style:italic;
+  }
+  .p1 .phase-goal { border-color:var(--teal); }
+  .p2 .phase-goal { border-color:var(--gold); }
+  .p3 .phase-goal { border-color:var(--purple); }
+
+  /* ─── MVP DEEP DIVE ─── */
+  .mvp-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+  .mvp-feature {
+    background:var(--ink-soft); padding:36px 32px;
+    display:flex; gap:20px; align-items:flex-start;
+    position:relative; overflow:hidden;
+  }
+  .mvp-feature::before {
+    content:attr(data-num);
+    position:absolute; top:20px; right:24px;
+    font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:300;
+    color:rgba(246,240,228,0.03); line-height:1;
+  }
+  .mvp-icon {
+    width:40px; height:40px; flex-shrink:0;
+    border-radius:4px; display:flex; align-items:center; justify-content:center;
+    font-size:18px;
+  }
+  .mvp-icon.teal { background:var(--teal-pale); }
+  .mvp-icon.gold { background:var(--gold-pale); }
+  .mvp-icon.amber { background:var(--amber-pale); }
+  .mvp-icon.purple { background:var(--purple-pale); }
+  .mvp-body {}
+  .mvp-name { font-size:14px; font-weight:500; color:var(--cream); margin-bottom:6px; }
+  .mvp-desc { font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:10px; }
+  .mvp-kpi { font-size:11px; color:var(--teal); letter-spacing:0.05em; }
+
+  /* ─── METRICS ─── */
+  .metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+  .metric-card {
+    background:var(--ink-soft); padding:36px 28px;
+    text-align:center;
+  }
+  .metric-big {
+    font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300;
+    line-height:1; margin-bottom:8px;
+  }
+  .metric-card:nth-child(1) .metric-big { color:var(--teal); }
+  .metric-card:nth-child(2) .metric-big { color:var(--gold); }
+  .metric-card:nth-child(3) .metric-big { color:var(--amber); }
+  .metric-card:nth-child(4) .metric-big { color:var(--purple); }
+  .metric-label { font-size:12px; color:var(--muted); line-height:1.4; }
+
+  /* ─── GTM ─── */
+  .gtm-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+  .gtm-card {
+    padding:32px 28px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,0.02);
+    position:relative;
+  }
+  .gtm-step {
+    font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300;
+    color:var(--gold); opacity:0.4; line-height:1; margin-bottom:16px;
+  }
+  .gtm-title { font-size:14px; font-weight:500; color:var(--cream); margin-bottom:8px; }
+  .gtm-body { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* ─── POSITIONING ─── */
+  .position-wrap { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .position-chart {
+    position:relative; height:360px;
+    border-left:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .axis-x {
+    position:absolute; bottom:-32px; left:50%; transform:translateX(-50%);
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
+  }
+  .axis-y {
+    position:absolute; left:-100px; top:50%; transform:translateY(-50%) rotate(-90deg);
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
+    white-space:nowrap;
+  }
+  .axis-label-right {
+    position:absolute; right:-80px; bottom:-10px;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
+  }
+  .axis-label-top {
+    position:absolute; left:-4px; top:-24px;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
+  }
+  .dot {
+    position:absolute; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:9px; font-weight:600; letter-spacing:0.05em; text-align:center;
+    cursor:default; transform:translate(-50%,-50%);
+  }
+  .dot-comp {
+    width:10px; height:10px; background:var(--muted); opacity:0.5;
+  }
+  .dot-us {
+    width:18px; height:18px; background:var(--gold);
+    box-shadow:0 0 20px var(--gold); animation:pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 16px var(--gold);} 50%{box-shadow:0 0 32px var(--gold);} }
+  .dot-label {
+    position:absolute; font-size:10px; color:var(--muted);
+    white-space:nowrap; pointer-events:none;
+  }
+  .us-label { color:var(--gold); font-weight:500; font-size:11px; }
+  .position-list { display:flex; flex-direction:column; gap:16px; }
+  .pos-item { display:flex; gap:16px; align-items:flex-start; }
+  .pos-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+  .pos-text {}
+  .pos-title { font-size:14px; font-weight:500; color:var(--cream); margin-bottom:3px; }
+  .pos-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* ─── RISKS ─── */
+  .risk-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+  .risk-card {
+    background:var(--ink-soft); padding:28px 28px;
+    display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start;
+  }
+  .risk-level { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .risk-dot { width:10px; height:10px; border-radius:50%; }
+  .risk-text-level { font-size:9px; text-transform:uppercase; letter-spacing:0.1em; }
+  .risk-high .risk-dot { background:var(--red); }
+  .risk-high .risk-text-level { color:var(--red); }
+  .risk-med .risk-dot { background:var(--amber); }
+  .risk-med .risk-text-level { color:var(--amber); }
+  .risk-name { font-size:13px; font-weight:500; color:var(--cream); margin-bottom:5px; }
+  .risk-mitigation { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* ─── FOOTER CTA ─── */
+  #cta {
+    text-align:center; padding:120px 80px;
+    background:linear-gradient(to bottom, var(--ink), #070B14);
+    position:relative; overflow:hidden;
+  }
+  #cta::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  #cta h2 { font-size:clamp(40px,5vw,72px); }
+  #cta p { font-size:18px; color:var(--cream-dim); max-width:520px; margin:24px auto 48px; }
+  .btn-row { display:flex; gap:16px; justify-content:center; }
+  .btn-primary {
+    padding:16px 40px; background:var(--gold); color:var(--ink);
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:600;
+    letter-spacing:0.08em; text-transform:uppercase; border:none;
+    cursor:pointer; text-decoration:none;
+  }
+  .btn-secondary {
+    padding:16px 40px; background:transparent; color:var(--cream-dim);
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:600;
+    letter-spacing:0.08em; text-transform:uppercase;
+    border:1px solid var(--line); cursor:pointer; text-decoration:none;
+  }
+
+  /* ─── DIVIDERS ─── */
+  .section-sep {
+    height:1px; background:linear-gradient(to right, transparent, var(--line), transparent);
+    margin:0 80px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--ink); }
+  ::-webkit-scrollbar-thumb { background:var(--gold); border-radius:2px; }
+
+  @media (max-width:768px) {
+    nav { padding:14px 24px; }
+    .nav-links { display:none; }
+    section, .roadmap-inner { padding:60px 24px; }
+    #hero { padding:100px 24px 60px; }
+    .hero-scroll { left:24px; }
+    h1 { font-size:40px; }
+    .opportunity-grid, .gap-wrapper, .mvp-grid, .metrics-grid, .gtm-grid, .risk-grid,
+    .position-wrap, .phase-row { grid-template-columns:1fr; }
+    .section-sep { margin:0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Marhaba <span>VMS</span></div>
+  <div class="nav-links">
+    <a href="#opportunity">Opportunity</a>
+    <a href="#competitive">Market</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#mvp">MVP</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#gtm">Go-to-Market</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Confidential — Board Presentation · Q2 2026</div>
+  <h1>The GCC's first<br><em>hospitality-first</em><br>visitor platform.</h1>
+  <p class="hero-sub">A SaaS visitor management system built natively for the Gulf — Arabic-first, WhatsApp-native, enterprise-grade. From MVP to a scalable B2B platform.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Market Phase</span>
+      <span class="meta-value">MVP <small>Validation</small></span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="meta-item">
+      <span class="meta-label">Target Launch</span>
+      <span class="meta-value">Q3 2026 <small>MVP</small></span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="meta-item">
+      <span class="meta-label">Full Platform</span>
+      <span class="meta-value">Q2 2027 <small>v2.0</small></span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="meta-item">
+      <span class="meta-label">Competitor Blind Spots</span>
+      <span class="meta-value">4 <small>Key Gaps</small></span>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- OPPORTUNITY -->
+<section id="opportunity" class="fade-up">
+  <div class="s-label">Market Opportunity</div>
+  <h2>Why now, why GCC.</h2>
+  <p class="s-intro">The GCC visitor management market is dominated by hardware integrators with security-first, legacy software. No one has built a modern, SaaS-native, Arabic-first product for the enterprise.</p>
+  <div class="opportunity-grid">
+    <div class="opp-card">
+      <div class="opp-num">$312M</div>
+      <div class="opp-title">GCC VMS Addressable Market</div>
+      <div class="opp-desc">Middle East facility management tech is growing at 14% CAGR, driven by Vision 2030 mega-projects, NEOM, and UAE smart-building mandates. Visitor management is an underserved layer within this stack.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">500+</div>
+      <div class="opp-title">Identified Target Enterprises</div>
+      <div class="opp-desc">Government HQs, financial institutions, oil & gas campuses, mixed-use towers, and hospitality groups across Saudi Arabia and UAE represent immediate enterprise SAM. Competitor public installs top out at ~500 total — we can address this from day one.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">0</div>
+      <div class="opp-title">Pure SaaS GCC-Native Players</div>
+      <div class="opp-desc">Every shortlisted competitor is either a hardware integrator, a regional distributor of a global product, or a legacy on-premise system. A SaaS, mobile-first product with Arabic UX and WhatsApp-native flows does not exist at scale.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- COMPETITIVE LANDSCAPE -->
+<section id="competitive" class="fade-up">
+  <div class="s-label">Competitive Landscape</div>
+  <h2>The market gap is clear.</h2>
+  <p class="s-intro">10 active GCC competitors were analyzed. None combine SaaS delivery, hospitality-first UX, and deep Arabic localization in a single platform.</p>
+  <div class="gap-wrapper">
+    <div>
+      <table class="gap-table">
+        <thead>
+          <tr>
+            <th>Competitor</th>
+            <th>Primary Strength</th>
+            <th>SaaS Model</th>
+            <th>Arabic-First</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Entry2Exit</td>
+            <td>Full GCC stack + hardware</td>
+            <td><span class="badge badge-med">Partial</span></td>
+            <td><span class="badge badge-high">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Tektronix VMS</td>
+            <td>500+ installs, security-led</td>
+            <td><span class="badge badge-high">No</span></td>
+            <td><span class="badge badge-high">Yes</span></td>
+          </tr>
+          <tr>
+            <td>iVisita</td>
+            <td>UAE meeting-centric flow</td>
+            <td><span class="badge badge-med">Partial</span></td>
+            <td><span class="badge badge-high">No</span></td>
+          </tr>
+          <tr>
+            <td>IRIS / Voxtron</td>
+            <td>Outlook integration</td>
+            <td><span class="badge badge-med">Partial</span></td>
+            <td><span class="badge badge-high">No</span></td>
+          </tr>
+          <tr>
+            <td>Smart Spaces</td>
+            <td>Premium workplace exp.</td>
+            <td><span class="badge badge-low">Yes</span></td>
+            <td><span class="badge badge-high">No</span></td>
+          </tr>
+          <tr>
+            <td>Hayyak ID</td>
+            <td>Mobile identity + visitor</td>
+            <td><span class="badge badge-low">Yes</span></td>
+            <td><span class="badge badge-med">Partial</span></td>
+          </tr>
+          <tr>
+            <td>IDCUBE / IDZONE</td>
+            <td>Enterprise workflow flex</td>
+            <td><span class="badge badge-high">No</span></td>
+            <td><span class="badge badge-high">No</span></td>
+          </tr>
+          <tr>
+            <td>SSI / Smartec / Matrix</td>
+            <td>Security integrator channel</td>
+            <td><span class="badge badge-high">No</span></td>
+            <td><span class="badge badge-med">Partial</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gap-insights">
+      <div class="insight-card">
+        <div class="insight-title">🕳️ Gap 1 — No SaaS-native Arabic platform</div>
+        <div class="insight-body">All Arabic-capable competitors are hardware integrators. A cloud-first product with RTL-native design and Arabic templates is uncontested territory.</div>
+      </div>
+      <div class="insight-card teal">
+        <div class="insight-title">💬 Gap 2 — WhatsApp is an afterthought</div>
+        <div class="insight-body">GCC business communication runs on WhatsApp. Only 2 competitors mention it. A WhatsApp-first notification and invitation flow is a major differentiation lever.</div>
+      </div>
+      <div class="insight-card amber">
+        <div class="insight-title">✨ Gap 3 — No hospitality-first UX</div>
+        <div class="insight-body">Every competitor approaches visitor management as a security problem. Building around the visitor's experience — clear, welcoming, fast — is an untapped positioning angle.</div>
+      </div>
+      <div class="insight-card" style="border-color:var(--purple); background:var(--purple-pale);">
+        <div class="insight-title">☁️ Gap 4 — SaaS pricing is absent</div>
+        <div class="insight-body">Current solutions are sold as integrator projects with hardware bundles. A per-seat SaaS model lowers acquisition cost and enables mid-market penetration beyond large enterprise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- POSITIONING CHART -->
+<section class="fade-up">
+  <div class="s-label">Strategic Positioning</div>
+  <h2>We own the quadrant nobody is building.</h2>
+  <p class="s-intro">Plotting GCC competitors on security-led vs hospitality-led and hardware vs SaaS reveals a clear unoccupied position — exactly where we are building.</p>
+  <div class="position-wrap">
+    <div style="position:relative; padding:40px 80px 60px 120px;">
+      <div class="position-chart">
+        <span class="axis-y">Security-Led ↑</span>
+        <span class="axis-x">Hardware ←</span>
+        <span class="axis-label-right">→ SaaS</span>
+        <span class="axis-label-top">↑ Security</span>
+
+        <!-- Center lines -->
+        <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.06);"></div>
+        <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,0.06);"></div>
+
+        <!-- Quadrant labels -->
+        <span style="position:absolute;top:12px;left:12px;font-size:10px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.08em;">Security + HW</span>
+        <span style="position:absolute;top:12px;right:12px;font-size:10px;color:rgba(30,191,191,0.3);text-transform:uppercase;letter-spacing:.08em;">Security + SaaS</span>
+        <span style="position:absolute;bottom:12px;left:12px;font-size:10px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.08em;">Hospitality + HW</span>
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;color:rgba(201,168,76,0.4);font-weight:600;text-transform:uppercase;letter-spacing:.08em;">★ Our Position</span>
+
+        <!-- Competitor dots -->
+        <div class="dot dot-comp" style="left:22%;top:18%;"></div>
+        <span class="dot-label" style="left:calc(22% + 8px);top:18%;font-size:9px;">Tektronix</span>
+
+        <div class="dot dot-comp" style="left:15%;top:30%;"></div>
+        <span class="dot-label" style="left:calc(15% + 8px);top:30%;font-size:9px;">Entry2Exit</span>
+
+        <div class="dot dot-comp" style="left:30%;top:22%;"></div>
+        <span class="dot-label" style="left:calc(30% + 8px);top:22%;font-size:9px;">Matrix COSEC</span>
+
+        <div class="dot dot-comp" style="left:55%;top:28%;"></div>
+        <span class="dot-label" style="left:calc(55% + 8px);top:28%;font-size:9px;">IDCUBE</span>
+
+        <div class="dot dot-comp" style="left:45%;top:40%;"></div>
+        <span class="dot-label" style="left:calc(45% + 8px);top:40%;font-size:9px;">iVisita</span>
+
+        <div class="dot dot-comp" style="left:20%;top:55%;"></div>
+        <span class="dot-label" style="left:calc(20% + 8px);top:55%;font-size:9px;">SSI</span>
+
+        <div class="dot dot-comp" style="left:62%;top:35%;"></div>
+        <span class="dot-label" style="left:calc(62% + 8px);top:35%;font-size:9px;">IRIS Voxtron</span>
+
+        <div class="dot dot-comp" style="left:70%;top:25%;"></div>
+        <span class="dot-label" style="left:calc(70% + 8px);top:25%;font-size:9px;">Smart Spaces</span>
+
+        <div class="dot dot-comp" style="left:72%;top:55%;"></div>
+        <span class="dot-label" style="left:calc(72% + 8px);top:55%;font-size:9px;">Hayyak ID</span>
+
+        <!-- Our dot -->
+        <div class="dot dot-us" style="left:82%;top:72%;"></div>
+        <span class="dot-label us-label" style="left:calc(82% - 10px);top:calc(72% + 14px);">Marhaba VMS</span>
+      </div>
+    </div>
+    <div class="position-list">
+      <div class="pos-item">
+        <div class="pos-dot" style="background:var(--gold);"></div>
+        <div class="pos-text">
+          <div class="pos-title">Hospitality-first experience</div>
+          <div class="pos-desc">We design around the visitor's journey, not the security guard's workflow. Fast, welcoming, clear — without compromising control.</div>
+        </div>
+      </div>
+      <div class="pos-item">
+        <div class="pos-dot" style="background:var(--teal);"></div>
+        <div class="pos-text">
+          <div class="pos-title">SaaS delivery model</div>
+          <div class="pos-desc">Subscription-based, cloud-hosted, zero hardware dependency at launch. Lower barrier to procurement and faster time-to-value for customers.</div>
+        </div>
+      </div>
+      <div class="pos-item">
+        <div class="pos-dot" style="background:var(--amber);"></div>
+        <div class="pos-text">
+          <div class="pos-title">Arabic & WhatsApp native</div>
+          <div class="pos-desc">RTL-native UI, Arabic templates, and WhatsApp as the primary notification channel — not a translated afterthought.</div>
+        </div>
+      </div>
+      <div class="pos-item">
+        <div class="pos-dot" style="background:var(--purple);"></div>
+        <div class="pos-text">
+          <div class="pos-title">Enterprise-grade from day one</div>
+          <div class="pos-desc">Built for the compliance, approval, and multi-site needs of GCC enterprises, ministries, and large corporate campuses.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="full fade-up">
+  <div class="roadmap-inner">
+    <div class="s-label">Product Roadmap</div>
+    <h2>Four phases. 18 months.</h2>
+    <p class="s-intro">The roadmap moves from idea validation through enterprise readiness to platform scale — structured around market feedback at every stage.</p>
+
+    <div class="phase-timeline">
+
+      <!-- Phase 0 -->
+      <div class="phase-row p0">
+        <div class="phase-label-col">
+          <div class="phase-badge">Phase 0</div>
+          <div class="phase-name">Discovery &amp; Scoping</div>
+          <div class="phase-duration">Now — Month 2</div>
+        </div>
+        <div class="phase-content-col">
+          <div class="phase-headline">Validate the problem, define the MVP scope, lock design principles, and sign first 3 pilot customers before writing a single line of code.</div>
+          <div class="feature-chips">
+            <span class="chip chip-infra">Customer discovery interviews</span>
+            <span class="chip chip-infra">Site visit audits (SA + UAE)</span>
+            <span class="chip chip-infra">Regulatory & data residency review</span>
+            <span class="chip chip-infra">Tech stack decision</span>
+            <span class="chip chip-infra">UX principles workshop</span>
+            <span class="chip chip-infra">Pilot customer LOIs</span>
+          </div>
+          <div class="phase-goal">Goal: 3 pilot customer commitments + validated MVP feature set before development starts.</div>
+        </div>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase-row p1">
+        <div class="phase-label-col">
+          <div class="phase-badge">Phase 1 — MVP</div>
+          <div class="phase-name">Core Visit Flow</div>
+          <div class="phase-duration">Month 2–5 · ~14 weeks</div>
+        </div>
+        <div class="phase-content-col">
+          <div class="phase-headline">Build the minimum viable product that proves the full visitor journey — invite, arrive, notify, leave — works smoothly on mobile and kiosk, in Arabic and English.</div>
+          <div class="feature-chips">
+            <span class="chip chip-core">Pre-registration &amp; invitation</span>
+            <span class="chip chip-core">Digital QR visitor pass</span>
+            <span class="chip chip-core">Self-check-in &amp; check-out</span>
+            <span class="chip chip-core">Host arrival notifications</span>
+            <span class="chip chip-core">Arabic / English bilingual UI</span>
+            <span class="chip chip-core">WhatsApp + SMS + email delivery</span>
+            <span class="chip chip-core">Basic live dashboard</span>
+            <span class="chip chip-must">Meeting details &amp; directions</span>
+            <span class="chip chip-must">Basic receptionist mode</span>
+            <span class="chip chip-must">Visitor log &amp; export</span>
+          </div>
+          <div class="phase-goal">Goal: 3 pilot sites live, 200+ visits logged, ≤90s average check-in time validated, NPS ≥ 40.</div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-row p2">
+        <div class="phase-label-col">
+          <div class="phase-badge">Phase 2 — Growth</div>
+          <div class="phase-name">Enterprise Ready</div>
+          <div class="phase-duration">Month 6–10 · ~20 weeks</div>
+        </div>
+        <div class="phase-content-col">
+          <div class="phase-headline">Build the compliance, control, and identity layers that enterprise procurement teams require. Unlock the ability to sell to regulated sectors and government entities.</div>
+          <div class="feature-chips">
+            <span class="chip chip-must">Approval workflow engine</span>
+            <span class="chip chip-must">ID / Iqama / Emirates ID scan</span>
+            <span class="chip chip-must">Visitor type segmentation</span>
+            <span class="chip chip-must">NDA &amp; compliance forms</span>
+            <span class="chip chip-must">Badge printing (digital + physical)</span>
+            <span class="chip chip-must">Self-service kiosk mode (full)</span>
+            <span class="chip chip-must">Emergency evacuation roster</span>
+            <span class="chip chip-must">Audit trail &amp; compliance reports</span>
+            <span class="chip chip-must">Multi-site dashboard</span>
+            <span class="chip chip-must">Blocked visitor list</span>
+            <span class="chip chip-must">Outlook calendar integration</span>
+            <span class="chip chip-must">Role-based access (admin/host/reception)</span>
+          </div>
+          <div class="phase-goal">Goal: 10 paying enterprise accounts, MRR breakeven on pilot tier, first government sector contract.</div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-row p3">
+        <div class="phase-label-col">
+          <div class="phase-badge">Phase 3 — Scale</div>
+          <div class="phase-name">Platform</div>
+          <div class="phase-duration">Month 11–18 · ~32 weeks</div>
+        </div>
+        <div class="phase-content-col">
+          <div class="phase-headline">Transform the product into a full enterprise platform — integrating with physical access control, parking, HR/ERP systems, and offering an open API to build custom workflows.</div>
+          <div class="feature-chips">
+            <span class="chip chip-growth">Access control &amp; gate integration</span>
+            <span class="chip chip-growth">Parking reservation &amp; ANPR</span>
+            <span class="chip chip-growth">Active Directory / LDAP sync</span>
+            <span class="chip chip-growth">ERP / HRMS integration</span>
+            <span class="chip chip-growth">Advanced analytics &amp; BI exports</span>
+            <span class="chip chip-growth">Open API &amp; webhooks</span>
+            <span class="chip chip-growth">Custom branding per site</span>
+            <span class="chip chip-growth">Biometric / face recognition (opt-in)</span>
+            <span class="chip chip-growth">Visitor journey analytics</span>
+            <span class="chip chip-growth">Multi-tenant SaaS admin portal</span>
+            <span class="chip chip-growth">White-label option</span>
+          </div>
+          <div class="phase-goal">Goal: 40+ enterprise accounts, ARR target $1.2M, first white-label channel partner signed.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- MVP DEEP DIVE -->
+<section id="mvp" class="fade-up">
+  <div class="s-label">MVP Deep Dive</div>
+  <h2>What we are building first.</h2>
+  <p class="s-intro">The MVP is scoped to the 6 most critical features in the GCC visitor journey — the ones that prove the concept and create immediate pull with pilot customers.</p>
+  <div class="mvp-grid">
+    <div class="mvp-feature" data-num="01">
+      <div class="mvp-icon teal">📬</div>
+      <div class="mvp-body">
+        <div class="mvp-name">Pre-Registration &amp; Invitation Workflow</div>
+        <div class="mvp-desc">Host creates visit in under 60 seconds. Visitor receives branded invite via WhatsApp, SMS, or email with date, time, location link, and QR pass. Supports single guest, group, and recurring visits.</div>
+        <div class="mvp-kpi">KPI → Invitation completion rate · Pre-reg vs walk-in ratio</div>
+      </div>
+    </div>
+    <div class="mvp-feature" data-num="02">
+      <div class="mvp-icon gold">🎫</div>
+      <div class="mvp-body">
+        <div class="mvp-name">Digital QR Visitor Pass</div>
+        <div class="mvp-desc">Visitor receives a scannable QR pass on their phone that carries all visit context. Auto-expires after visit window. Works on low-connectivity kiosk scanners. Resend flow built in for lost passes.</div>
+        <div class="mvp-kpi">KPI → Scan success rate · Pass resend rate · Average scan time</div>
+      </div>
+    </div>
+    <div class="mvp-feature" data-num="03">
+      <div class="mvp-icon teal">✅</div>
+      <div class="mvp-body">
+        <div class="mvp-name">Arrival Check-in &amp; Check-out</div>
+        <div class="mvp-desc">Reception and self-service modes. Visitor scans QR at desk or kiosk — system records arrival time, updates host, stamps visit active. Checkout flow ensures accurate on-site occupancy. Handles late, early, and no-show states.</div>
+        <div class="mvp-kpi">KPI → Average check-in time · Checkout completion rate · No-show rate</div>
+      </div>
+    </div>
+    <div class="mvp-feature" data-num="04">
+      <div class="mvp-icon amber">🔔</div>
+      <div class="mvp-body">
+        <div class="mvp-name">Host Arrival Notifications</div>
+        <div class="mvp-desc">Host receives instant alert the moment visitor checks in — via WhatsApp, SMS, or push. Alert includes guest name, time, and lobby location. Host can acknowledge or escalate. Configurable per-visit or per-host preference.</div>
+        <div class="mvp-kpi">KPI → Host response time · Lobby wait time · Alert delivery success</div>
+      </div>
+    </div>
+    <div class="mvp-feature" data-num="05">
+      <div class="mvp-icon gold">🌐</div>
+      <div class="mvp-body">
+        <div class="mvp-name">Arabic / English Bilingual UI</div>
+        <div class="mvp-desc">RTL-native Arabic interface on all visitor-facing screens — invites, kiosk, check-in, notifications. Not a translation layer — designed RTL from the ground up with Arabic-first copy and date formats. Language auto-detects, manual switcher available.</div>
+        <div class="mvp-kpi">KPI → Completion rate by language · Support tickets from language confusion</div>
+      </div>
+    </div>
+    <div class="mvp-feature" data-num="06">
+      <div class="mvp-icon teal">📊</div>
+      <div class="mvp-body">
+        <div class="mvp-name">Live Dashboard &amp; Visitor Log</div>
+        <div class="mvp-desc">Reception and operations see expected, arrived, and overdue visitors in real time. Filter by host, visitor type, or time. One-click export for compliance or incident review. Foundation for Phase 2 analytics and emergency roster.</div>
+        <div class="mvp-kpi">KPI → Dashboard daily active users · Overdue visit closure time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- METRICS -->
+<section id="metrics" class="fade-up">
+  <div class="s-label">Success Metrics</div>
+  <h2>How we measure progress.</h2>
+  <p class="s-intro">Four headline KPIs to present at board level — one per phase. Detailed feature-level KPIs are tracked in the product backlog.</p>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-big">≤90s</div>
+      <div class="metric-label">Target average visitor check-in time at MVP pilot sites</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-big">NPS 40+</div>
+      <div class="metric-label">Net Promoter Score from visitors and hosts after Phase 1</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-big">10</div>
+      <div class="metric-label">Paying enterprise accounts by end of Phase 2 (Month 10)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-big">$1.2M</div>
+      <div class="metric-label">ARR target at end of Phase 3 (Month 18)</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- GTM -->
+<section id="gtm" class="fade-up">
+  <div class="s-label">Go-to-Market Strategy</div>
+  <h2>Land, expand, partner.</h2>
+  <p class="s-intro">A three-stage GTM that starts with high-trust pilot customers, expands through direct enterprise sales, then scales via channel and white-label partnerships.</p>
+  <div class="gtm-grid">
+    <div class="gtm-card">
+      <div class="gtm-step">01</div>
+      <div class="gtm-title">Pilot Program (MVP Phase)</div>
+      <div class="gtm-body">3 anchor enterprise customers — one corporate HQ (Riyadh), one mixed-use tower (Dubai), one government-adjacent site. Subsidized or free access in exchange for co-development feedback, reference case studies, and data for product iteration. Target: signed LOIs before code is written.</div>
+    </div>
+    <div class="gtm-card">
+      <div class="gtm-title">Direct Enterprise Sales (Phase 2)</div>
+      <div class="gtm-step">02</div>
+      <div class="gtm-body">Direct outreach to facilities managers, IT directors, and security heads at Saudi Aramco ecosystem, ADNOC, government ministries, and real estate groups (ROSHN, Emaar). Position against integrators on speed of deployment, SaaS pricing, and UX quality. Target: 10 paying accounts at SAR 2,000–5,000/month per site.</div>
+    </div>
+    <div class="gtm-card">
+      <div class="gtm-step">03</div>
+      <div class="gtm-title">Channel &amp; White-Label (Phase 3)</div>
+      <div class="gtm-body">Partner with FM companies (Khidmah, Emrill, Farnek), smart-building consultancies, and security integrators who currently sell hardware-only VMS. Offer white-label tier and revenue share. Enter Kuwait, Bahrain, Qatar as secondary markets via partners rather than direct teams. Target: 1 channel partner signed by Month 18.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- RISKS -->
+<section class="fade-up">
+  <div class="s-label">Risk Register</div>
+  <h2>What could slow us down.</h2>
+  <p class="s-intro">Four key risks identified — each with a defined mitigation path built into the roadmap.</p>
+  <div class="risk-grid">
+    <div class="risk-card risk-high">
+      <div class="risk-level">
+        <div class="risk-dot"></div>
+        <div class="risk-text-level">High</div>
+      </div>
+      <div>
+        <div class="risk-name">Data residency &amp; compliance requirements</div>
+        <div class="risk-mitigation">Mitigation: Engage Saudi NDMO and UAE TDRA from Phase 0. Architect cloud stack on a GCC-hosted region (AWS Bahrain / Azure UAE North) from day one. Legal review before first enterprise contract.</div>
+      </div>
+    </div>
+    <div class="risk-card risk-high">
+      <div class="risk-level">
+        <div class="risk-dot"></div>
+        <div class="risk-text-level">High</div>
+      </div>
+      <div>
+        <div class="risk-name">Enterprise sales cycle length (6–12 months)</div>
+        <div class="risk-mitigation">Mitigation: Use pilot program to bypass procurement with LOIs. Build self-serve trial tier for SME and mid-market to generate revenue while enterprise sales mature. Target facilities managers with operational budget, not IT capex.</div>
+      </div>
+    </div>
+    <div class="risk-card risk-med">
+      <div class="risk-level">
+        <div class="risk-dot"></div>
+        <div class="risk-text-level">Medium</div>
+      </div>
+      <div>
+        <div class="risk-name">Incumbent integrator lock-in at target accounts</div>
+        <div class="risk-mitigation">Mitigation: Position as a software layer that complements — not replaces — existing hardware. Build adapters for Lenel, Honeywell, and Axis access control from Phase 2 to remove the 'rip and replace' objection.</div>
+      </div>
+    </div>
+    <div class="risk-card risk-med">
+      <div class="risk-level">
+        <div class="risk-dot"></div>
+        <div class="risk-text-level">Medium</div>
+      </div>
+      <div>
+        <div class="risk-name">Arabic UX quality degrading over product growth</div>
+        <div class="risk-mitigation">Mitigation: Hire an Arabic UX specialist as a core team member from Phase 0, not as an outsourced translator. Establish Arabic-first QA process. All new features must pass bilingual usability test before shipping.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="s-label">Next Steps</div>
+  <h2>Ready to build.</h2>
+  <p>Phase 0 starts immediately. We are requesting board approval to begin customer discovery, hire the core team, and sign the first three pilot LOIs.</p>
+  <div class="btn-row">
+    <a class="btn-primary" href="#">Approve Phase 0 Budget</a>
+    <a class="btn-secondary" href="#">Download Full Brief</a>
+  </div>
+
+  <div style="margin-top:80px; display:flex; gap:64px; justify-content:center; flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Phase 0 Investment</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);">~SAR 120K</div>
+      <div style="font-size:12px;color:var(--muted);">Discovery, team, infrastructure setup</div>
+    </div>
+    <div style="width:1px;background:var(--line);"></div>
+    <div style="text-align:center;">
+      <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">MVP Build Budget</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--teal);">~SAR 480K</div>
+      <div style="font-size:12px;color:var(--muted);">14-week MVP build (Phase 1)</div>
+    </div>
+    <div style="width:1px;background:var(--line);"></div>
+    <div style="text-align:center;">
+      <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Phase 2 Budget</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--amber);">~SAR 720K</div>
+      <div style="font-size:12px;color:var(--muted);">Enterprise features, sales team</div>
+    </div>
+    <div style="width:1px;background:var(--line);"></div>
+    <div style="text-align:center;">
+      <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Break-even Target</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--purple);">Month 14</div>
+      <div style="font-size:12px;color:var(--muted);">Based on 10 accounts @ avg SAR 3,500/mo</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll animation
+  const els = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+
+  // Nav active
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
+    links.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#'+current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
